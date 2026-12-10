@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Destination Consulting</title>
+<meta name="claude:search" content="Multi-page website for an international recruitment, visa and destination consultancy. Visitors browse 13 destinations, services, job opportunities, packages, FAQs and contact details, and complete a guided multi-step online application with document uploads. Editorial design in deep navy, royal blue, orange and gold on warm off-white with illustrated city skylines.">
+<link rel="stylesheet" href="udc.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="herocenter.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="services.css">
+<link rel="stylesheet" href="destinations.css">
+<link rel="stylesheet" href="jobs.css">
+<link rel="stylesheet" href="apply.css">
+<link rel="stylesheet" href="contact.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="polish.css">
+</head>
+<body>
+<a class="skip-link" href="#main" id="skip">Skip to content</a>
+
+<header class="hdr" id="header">
+  <div class="topbar" id="topbar">
+    <div class="container topbar__in">
+      <p class="topbar__note"><span class="topbar__dot" aria-hidden="true"></span>International employment, recruitment &amp; visa consulting · Kuje, Abuja</p>
+      <div class="topbar__links">
+        <a href="tel:+2348132999350"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+234 813 299 9350</a>
+        <a href="https://wa.me/2348132999350" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>WhatsApp</a>
+        <button class="topbar__lang" id="lang" type="button" aria-haspopup="dialog" aria-label="Language: English">EN <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="container bar__in">
+      <a class="hdr-brand" href="#home" aria-label="Universal Destination Consulting, home">
+        <span class="logo-plate"><img src="logo.png" alt="Universal Destination Consulting" width="720" height="191"></span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <ul class="mainnav__list">
+          <li><a class="nl" data-nav="home" href="#home">Home</a></li>
+          <li><a class="nl" data-nav="about" href="#about">About Us</a></li>
+          <li class="has-dd" data-dd="services">
+            <a class="nl" data-nav="services" href="#services">Services</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Show services menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+            <div class="mega" id="dd-services" role="region" aria-label="Services"></div>
+          </li>
+          <li class="has-dd" data-dd="destinations">
+            <a class="nl" data-nav="destinations" href="#destinations">Destinations</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-destinations" aria-label="Show destinations menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+            <div class="mega" id="dd-destinations" role="region" aria-label="Destinations"></div>
+          </li>
+          <li><a class="nl" data-nav="careers" href="#careers">Jobs</a></li>
+          <li><a class="nl" data-nav="contact" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary hdr-cta" href="#apply"><span>Apply Now</span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <button class="burger" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span class="burger__box"><i></i><i></i><i></i></span><span class="burger__txt">Menu</span></button>
+    </div>
+  </div>
+</header>
+<div class="mega-scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mnav__top container">
+    <a class="hdr-brand" href="#home" aria-label="Universal Destination Consulting, home"><span class="logo-plate"><img src="logo.png" alt="Universal Destination Consulting" width="720" height="191"></span></a>
+    <button class="burger is-x" id="mclose" type="button" aria-label="Close menu"><span class="burger__box"><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="mnav__body container">
+    <ul class="mnav__list" id="mlist"></ul>
+    <a class="btn btn--primary btn--lg btn--block mnav__cta" href="#apply">Apply Now <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    <div class="mnav__contact">
+      <a href="tel:+2348132999350"><small>Call</small>+234 813 299 9350</a>
+      <a href="https://wa.me/2348132999350" target="_blank" rel="noopener"><small>WhatsApp</small>Chat with us</a>
+    </div>
+    <p class="mnav__addr">Suite B0143/44, Kuje Ultra Modern Shopping Mall, Kuje, Abuja</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1"><div id="app"></div></main>
+
+<footer class="ft">
+  <div class="container">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <a href="#home" aria-label="Universal Destination Consulting, home"><span class="logo-plate logo-plate--lg"><img src="logo.png" alt="Universal Destination Consulting" width="720" height="191" loading="lazy"></span></a>
+        <p class="ft__tag">Your Dreams <i></i> Our Expertise <i></i> Global Opportunities</p>
+        <p class="ft__about">An international consultancy in Abuja for overseas employment, international recruitment, visa consulting and travel support.</p>
+        <a class="btn btn--primary" href="#apply">Apply Now <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      </div>
+      <nav class="ft__cols" aria-label="Footer">
+        <div><h4>Destinations</h4><ul id="f-dest"></ul></div>
+        <div><h4>Services</h4><ul id="f-serv"></ul></div>
+        <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#careers">Jobs</a></li><li><a href="#pricing">Pricing &amp; Packages</a></li><li><a href="#process">Application Process</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="ft__contact">
+      <a href="https://wa.me/2348132999350" target="_blank" rel="noopener"><small><svg class="ci ci--wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</small>+234 813 299 9350</a>
+      <a href="tel:+2349078899537"><small><svg class="ci ci--ph" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Phone</small>+234 907 889 9537</a>
+      <a href="tel:+2348130215476"><small><svg class="ci ci--ph" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Phone</small>+234 813 021 5476</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kuje+Ultra+Modern+Shopping+Mall+Kuje+Abuja" target="_blank" rel="noopener"><small><svg class="ci ci--pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Office</small>Suite B0143/44, Kuje Ultra Modern Shopping Mall, Abuja</a>
+    </div>
+    <div class="ft__legal">
+      <span>© <span id="yr">2026</span> Universal Destination Consulting. Preview build: content pending company approval.</span>
+      <span class="ft__links"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a><button type="button" class="ft__top-btn" id="totop">Back to top ↑</button></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa" href="https://wa.me/2348132999350" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-float__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></span><span class="wa-float__label">Chat with us</span></a>
+
+<div class="pt" id="pt" aria-hidden="true"><span class="pt__mark">UDC</span><i class="pt__line"></i></div>
+<div class="sprog" id="sprog" aria-hidden="true"></div>
+
+<script src="nav.js"></script>
+<script src="motion.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

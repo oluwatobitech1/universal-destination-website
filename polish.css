@@ -1,0 +1,104 @@
+/* ==========================================================================
+   FINAL REVIEW FIXES — accessibility & consistency (no new design direction)
+   ========================================================================== */
+/* Larger tap areas for standalone text links, without changing their look */
+.link-arrow,.ds-enq,.jb h3 a,.ap-help a,a.code,.pass__stub .link,.h-roles a,.sv-roles a,.ab-cta__list a,.mnav__sub a{position:relative}
+.link-arrow::after,.ds-enq::after,.jb h3 a::after,.ap-help a::after,a.code::after,.pass__stub .link::after{content:"";position:absolute;inset:-10px -6px}
+.ds-wall button{min-height:52px}
+/* Rotated document stack stays inside the viewport on phones */
+@media (max-width:539px){.sv-doc--3{transform:rotate(-4deg) translate(-6px,8px)}.sv-doc--2{transform:rotate(3deg) translate(6px,4px)}.sv-docs{overflow:hidden;padding:12px 0}}
+/* Consistent focus ring on custom controls */
+.ap-chip:focus-within,.ap-pill:focus-within span,.option:focus-within{outline:2px solid var(--orange-500);outline-offset:2px}
+/* Inner page heroes with a destination photograph */
+.phero__art.is-photo img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.phero__art.is-photo::after{background:linear-gradient(90deg,var(--navy-900),rgba(10,29,64,.55) 45%,rgba(10,29,64,.15))}
+/* Eyebrow labels that wrap onto two lines keep comfortable leading */
+.eyebrow{line-height:1.45}
+.eyebrow::before{flex:none;align-self:center}
+/* Filter drawer: unreachable by keyboard while closed */
+@media (max-width:1023px){.jb-filters{visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}.jb-filters.is-open{visibility:visible;transition-delay:0s}}
+/* Destination side panel: photo already in the page hero on small screens */
+@media (max-width:1023px){.aside .surface>.media.ar-3x2{display:none}}
+/* Contact card address fits narrow screens */
+@media (max-width:519px){.ct-card{padding:22px}.ct-card__v{font-size:18px;overflow-wrap:anywhere}.ct-card__row b{font-size:13.5px}}
+/* Programme passes on phones: slimmer code column */
+@media (max-width:519px){.sv-pass{grid-template-columns:72px minmax(0,1fr) 40px}.sv-pass__code{padding:0;font-size:20px}.sv-pass__main{padding:16px}.sv-pass__main b{font-size:20px}}
+
+/* ---------- Flags (replace airport-code boxes in lists) ---------- */
+.flag{flex:none;width:30px;height:20px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.25);display:block}
+.dep-row{grid-template-columns:30px minmax(0,1fr) auto 20px}
+.dep-row .flag{width:34px;height:22.6px}
+.dep-row__meta i{font:500 11px var(--font-mono);font-style:normal;letter-spacing:.1em;color:var(--gold-500);margin-left:10px;padding-left:10px;border-left:1px solid rgba(201,162,74,.35)}
+@media (max-width:639px){.dep-row{grid-template-columns:30px minmax(0,1fr) 20px}}
+.mdst a{gap:12px}.mdst a .flag{width:26px;height:17.3px}
+.mnav__sub a .flag{width:24px;height:16px}
+.ds-wall button{grid-template-columns:auto;justify-items:start;gap:8px}
+.ds-wall button .flag{width:30px;height:20px}
+.ds-wall button span{font-size:13px;color:rgba(255,255,255,.85)}
+.ds-wall button:hover span{color:var(--navy-900)}
+.ds-td-name{gap:14px}
+.ap-chip .flag{width:28px;height:18.7px}
+.ds-tile__code{display:inline-flex;align-items:center;gap:8px}
+.ds-tile__code .flag{width:22px;height:14.7px;box-shadow:none}
+
+/* ---------- Contact icons ---------- */
+.ci{flex:none;width:16px;height:16px;vertical-align:-3px;margin-right:8px}
+.ci--wa{color:#25D366}
+.ci--ph,.ci--pin{color:var(--gold-500)}
+.ct-card__row span{display:inline-flex;align-items:center}
+.ct-card .ci--ph{color:var(--royal-600)}
+.h-cta__card span{display:inline-flex;align-items:center}
+.ft__contact small{display:flex;align-items:center}
+.ft__contact .ci{width:14px;height:14px;margin-right:6px}
+.ct-pin{transform-origin:246px 372px}
+.ct-map{background:#EEF0EC;border-color:rgba(255,255,255,.25)}
+.ct-map__label{box-shadow:0 18px 40px -16px rgba(10,29,64,.45)}
+
+/* ---------- Typography: stronger headings, darker reading text ---------- */
+:root{--slate:#46505F}
+h1,h2,h3,h4,.display,.hc__title,.hx__title,.ab-hero h1,.sv-hero h1,.ds-hero h1,.jb-hero h1,.jd-hero h1,.ct-hero h1,.ap-hero h1,.phero h1{font-weight:500!important}
+h1 em,h2 em,h3 em,h4 em,.display em,.hc__title em{font-weight:400!important}
+.num,.h-facts dt,.ds-stats dt,.facts div,.sv-num,.h-svc__n,.ap-card__n,.ab-mv__q,.quote blockquote,.mnav__row>a,.menu a,.mobile-menu a:not(.btn),.sv-clean span,.ab-values h3,.bp__cap b,.mprev__cap b,.hx__meta b,.preview .cap b{font-weight:400!important}
+.dep-row__name,.svc-row h3,.h-svc__list .t,.jb h3,.pass h3,.ds-tile h2,.dest-card h3,.h-roles b,.sv-roles b,.ct-mini b,.ct-card__v,.ab-glance dd,.jd-facts dd,.ap-steps b,.hc-card b{font-weight:500}
+.text,.lead,.prose{color:var(--slate)}
+body{font-weight:400;-webkit-font-smoothing:antialiased}
+.label,.btn{font-weight:600}
+
+/* ---------- Legal pages ---------- */
+.lg-hero{background:var(--navy-900);color:#fff;padding:calc(var(--hdr-total) + clamp(36px,5vw,64px)) 0 clamp(40px,5vw,64px)}
+.lg-hero .breadcrumb{color:rgba(255,255,255,.65);margin-bottom:28px}.lg-hero .breadcrumb [aria-current]{color:#fff}
+.lg-hero .eyebrow{color:var(--gold-500)}
+.lg-hero h1{font-size:clamp(40px,5vw,68px);margin:20px 0 16px}
+.lg-hero .lead{color:rgba(255,255,255,.8);max-width:60ch}
+.lg-meta{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line-gold);font-size:14px;color:rgba(255,255,255,.7)}
+.lg-meta b{display:block;font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-500);margin-bottom:4px}
+.lg__grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.lg-toc{position:sticky;top:100px;padding:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm)}
+.lg-toc>p{font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-700);margin-bottom:10px}
+.lg-toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.lg-toc li{counter-increment:t}
+.lg-toc button{display:flex;gap:10px;width:100%;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:500 14px var(--font-text);color:var(--ink);cursor:pointer;transition:color .25s,padding .3s var(--ease)}
+.lg-toc button::before{content:counter(t,decimal-leading-zero);font:500 11px/1.9 var(--font-mono);color:var(--gold-700)}
+.lg-toc button:hover{color:var(--royal-600);padding-left:4px}
+.lg-toc__help{display:grid;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.lg-toc__help p{color:var(--slate)}
+.lg-toc__help a{display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:var(--ink)}
+.lg-body{max-width:760px}
+.lg-body>.notice{margin-bottom:36px}
+.lg-sec{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:100px}
+.lg-sec h2{display:flex;gap:16px;align-items:baseline;font-size:clamp(24px,2.4vw,30px);margin-bottom:14px}
+.lg-sec h2 span{font:500 12px var(--font-mono);color:var(--gold-700)}
+.lg-sec p,.lg-sec li{color:var(--slate);line-height:1.7}
+.lg-sec p+p,.lg-sec ul+p,.lg-sec p+ul{margin-top:12px}
+.lg-sec ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.lg-sec b{color:var(--ink)}
+.lg-tbc{background:var(--gold-100);color:var(--gold-700);padding:1px 6px;border-radius:3px;font-weight:600}
+@media (max-width:1023px){.lg__grid{grid-template-columns:1fr}.lg-toc{position:static}.lg-toc ol{columns:2;column-gap:24px}}
+@media (max-width:539px){.lg-toc ol{columns:1}}
+@media print{.hdr,.ft,.wa-float,.lg-toc,.lg-hero .breadcrumb{display:none}.lg-hero{background:#fff;color:#000;padding:0}}
+.flag{overflow:hidden;border-radius:2px;outline:1px solid rgba(0,0,0,.12);outline-offset:-1px}
+.ct-map__label{left:auto;right:16px;bottom:16px;width:min(330px,60%)}
+.ct-map__pin{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--orange-500);color:#fff}
+.ct-map__pin svg{width:20px;height:20px}
+@media (max-width:519px){.ct-map__label{left:12px;right:12px;width:auto;bottom:12px;padding:10px 12px}.ct-map__label b{font-size:16px}}
+.ct-map .ct-map__pin svg{position:static;inset:auto;width:20px;height:20px}
