@@ -1,0 +1,44 @@
+/* ==========================================================================
+   MOBILE & TABLET REFINEMENTS (from a page-by-page review at 390px)
+   ========================================================================== */
+
+/* Destination tiles: flag and arrow were caught by the full-cover image rule */
+.ds-tile__media .ds-tile__code .flag{position:static!important;inset:auto!important;width:22px!important;height:15px!important;transform:none!important;flex:none}
+.ds-tile__media .ds-tile__go .ico{position:static!important;inset:auto!important;width:16px!important;height:16px!important;transform:none!important;flex:none}
+.ds-tile__go{gap:12px}
+
+/* Hospitality role list: category label may wrap instead of overflowing */
+.sv-roles span{white-space:normal;text-align:right;flex:0 1 auto;min-width:0}
+.sv-roles b{flex:1 1 auto;min-width:0}
+
+/* Dark call-to-action band: highlighted words in gold, not blue */
+.cta-band{--em-c:#F2B544}
+
+@media (max-width:767px){
+  /* Page heroes: drawn skyline shapes sat behind headings; keep photos only */
+  .phero__art:not(.is-photo){display:none}
+  .phero__art.is-photo{opacity:.55}
+
+  /* Homepage hero badge: tidy two-line badge without the stray dot */
+  .hc__pill{display:inline-block;max-width:100%;padding:8px 16px;border-radius:18px;line-height:1.45;letter-spacing:.06em;text-align:center}
+  .hc__pill span{display:none}
+
+  /* Finder tabs: all four visible as a 2 × 2 grid */
+  .hc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}
+  .hc-tab{justify-content:center;padding:0 10px;background:var(--paper)}
+  .hc-tab[aria-selected="true"]{background:var(--navy-900);color:#fff}
+
+  /* "Popular programmes" heading and its link on one tidy row */
+  .hc-sugg__head{flex-wrap:wrap;gap:4px 16px}
+  .hc-sugg__head a{white-space:nowrap}
+
+  /* Homepage openings: show four, the full list is one tap away */
+  .h-passes>*:nth-child(n+5){display:none}
+
+  /* Destination tiles: shorter images so the page is easier to scroll */
+  .ds-tile__media{aspect-ratio:16/11}
+  .ds-grid{gap:32px!important}
+
+  /* Footer: slightly tighter on phones */
+  .ft__cols{row-gap:28px}
+}
