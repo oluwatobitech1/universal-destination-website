@@ -1,0 +1,122 @@
+/* ==========================================================================
+   ANIMATION LAYER — marquees, directional reveals, headline splits,
+   counters, floating accents, hover polish, ambient gradients.
+   Rules: transform / opacity / clip-path only · loops pause off-screen ·
+   everything still under prefers-reduced-motion.
+   ========================================================================== */
+:root{--a-ease:cubic-bezier(.16,1,.3,1);--a-soft:cubic-bezier(.45,0,.55,1)}
+
+/* 1 · Marquee bands ------------------------------------------------------- */
+.mq{position:relative;overflow:hidden;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq__track{display:flex;width:max-content;will-change:transform}
+.mq.is-ready .mq__track{animation:mq-move var(--mq-dur,40s) linear infinite}
+.mq[data-dir="r"].is-ready .mq__track{animation-direction:reverse}
+.mq__grp{display:flex;align-items:center;flex:none}
+.mq__i{display:inline-flex;align-items:center;flex:none}
+@keyframes mq-move{to{transform:translate3d(calc(var(--mq-w,50%) * -1),0,0)}}
+@media (hover:hover){.mq:hover .mq__track{animation-play-state:paused}}
+
+/* Destination band: flags on navy */
+.mq--dest{background:var(--navy-950);border-top:1px solid rgba(201,162,74,.18);border-bottom:1px solid rgba(201,162,74,.18);padding:16px 0}
+.mq--dest a{display:inline-flex;align-items:center;gap:12px;padding:6px 30px;color:#fff;text-decoration:none;position:relative;transition:color .3s}
+.mq--dest a::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--gold-500);transform:rotate(45deg);opacity:.55}
+.mq--dest .flag{width:28px;height:19px;flex:none}
+.mq--dest b{font:500 17px/1 var(--font-text);letter-spacing:.01em;white-space:nowrap}
+.mq--dest i{font:500 13px/1 var(--font-mono);font-style:normal;letter-spacing:.12em;color:var(--gold-500)}
+.mq--dest a:hover b{color:var(--orange-500)}
+
+/* Editorial text band: alternating solid and outlined serif words */
+.mq--text{padding:clamp(28px,4vw,52px) 0;background:var(--paper)}
+.mq--text em{font:400 clamp(40px,6.4vw,96px)/1.05 var(--font-display);font-style:normal;color:var(--navy-900);white-space:nowrap;padding:0 .35em;letter-spacing:-.02em}
+.mq--text em.is-o{font-style:italic;color:transparent;-webkit-text-stroke:1.2px var(--navy-900)}
+.mq__star{width:clamp(20px,2.4vw,34px);height:auto;flex:none;fill:var(--orange-500)}
+.ground-white+.mq--text,.mq--text+.ground-white{background:var(--paper)}
+@media (max-width:767px){.mq--dest{padding:12px 0}.mq--dest a{padding:4px 22px;gap:10px}.mq--dest b{font-size:15px}.mq--text em.is-o{-webkit-text-stroke-width:1px}}
+
+/* 2 · Headline word reveal (page heroes) --------------------------------- */
+.wsplit{animation:none!important}
+.wsplit .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em;margin:0 -.06em -.12em}
+.wsplit .w>span{display:inline-block;transform:translate3d(0,108%,0);animation:w-up 1s var(--a-ease) forwards;animation-delay:calc(.32s + var(--i) * .055s)}
+@keyframes w-up{to{transform:none}}
+
+/* 3 · Directional reveals ------------------------------------------------- */
+.rv-l,.rv-r{opacity:0;transition:opacity .9s var(--a-ease),transform 1.1s var(--a-ease)}
+.rv-l{transform:translate3d(-56px,0,0)}
+.rv-r{transform:translate3d(56px,0,0)}
+.reveal.rv-l{transform:translate3d(-56px,0,0)}
+.reveal.rv-r{transform:translate3d(56px,0,0)}
+.rv-r{transition-delay:.12s}
+.rv-l.is-in,.rv-r.is-in{opacity:1;transform:none}
+/* Image curtains open sideways when the image sits on one side */
+.reveal-img.from-l::after{transform-origin:left}
+.reveal-img.from-r::after{transform-origin:right}
+.reveal-img.from-l.is-in::after,.reveal-img.from-r.is-in::after{transform:scaleX(0)}
+.reveal-img.from-l::after,.reveal-img.from-r::after{transition:transform 1.25s var(--a-ease)}
+@media (max-width:767px){.rv-l,.rv-r,.reveal.rv-l,.reveal.rv-r{transform:translate3d(0,18px,0)}}
+
+/* 4 · Counters ------------------------------------------------------------ */
+.count-up{font-variant-numeric:tabular-nums}
+
+/* 5 · Floating accents (use the independent `translate` property so they
+       never fight with existing transforms) ------------------------------ */
+@keyframes a-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes a-float-s{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.h-intro__stamp.is-in{animation:a-float 7s var(--a-soft) 1.2s infinite}
+.hc__ph--l2{animation:hc-in 1.4s var(--a-ease) .65s both,a-float 8s var(--a-soft) 2.1s infinite}
+.hc__ph--r2{animation:hc-in 1.4s var(--a-ease) .7s both,a-float 9s var(--a-soft) 2.4s infinite}
+.ct-card{animation:hx-card 1.1s .5s var(--ease) both,a-float-s 8s var(--a-soft) 2s infinite}
+.sv-doc__stamp,.h-office__pin{animation:a-float-s 6s var(--a-soft) infinite}
+@media (max-width:767px){@keyframes a-float{0%,100%{translate:0 0}50%{translate:0 -5px}}}
+
+/* 6 · Hover polish -------------------------------------------------------- */
+/* Primary buttons: a soft light sweep */
+.btn--primary{position:relative;overflow:hidden;isolation:isolate}
+.btn--primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:translateX(0) skewX(-18deg);pointer-events:none;z-index:-1}
+@media (hover:hover){
+  .btn--primary:hover::after{transform:translateX(420%) skewX(-18deg);transition:transform .9s var(--a-ease)}
+  .btn:hover .ico{transform:translateX(3px)}
+  /* Cards lift; their images slowly scale */
+  .hc-card,.ds-tile,.jb,.sv-pass,.jd-card,.ct-wa-tile,.ab-gal__grid>a{transition:translate .5s var(--a-ease),box-shadow .5s var(--a-ease)}
+  .hc-card:hover,.ds-tile:hover,.sv-pass:hover,.jd-card:hover,.ct-wa-tile:hover{translate:0 -5px;box-shadow:0 24px 44px -26px rgba(10,29,64,.5)}
+  .jb:hover{translate:0 -3px}
+  .hc-card img,.ds-tile__media img,.ab-gal__grid>a img{transition:transform 1.3s var(--a-ease)!important}
+  .hc-card:hover img,.ds-tile:hover .ds-tile__media img,.ab-gal__grid>a:hover img,.reveal-img.is-in:hover img,a.ph:hover img{transform:scale(1.06)}
+  /* Inline text links: underline draws in from the left */
+  .link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--a-ease),color .3s}
+  .link:hover{background-size:100% 1px}
+  /* Flags in lists nudge on hover */
+  .dep-row .flag,.mdst .flag{transition:transform .4s var(--a-ease)}
+  .dep-row:hover .flag,.mdst a:hover .flag{transform:scale(1.12)}
+}
+
+/* 7 · Ambient gradients on dark bands ----------------------------------- */
+.hc::before{content:"";position:absolute;z-index:-1;left:50%;top:18%;width:70vmax;height:70vmax;margin-left:-35vmax;border-radius:50%;background:radial-gradient(circle,rgba(31,79,191,.45),rgba(31,79,191,0) 62%);animation:a-glow 22s var(--a-soft) infinite alternate;pointer-events:none}
+.section.ground-navy,.section.ground-navy-2{overflow:hidden;isolation:isolate}
+.section.ground-navy::after,.section.ground-navy-2::after{content:"";position:absolute;z-index:-1;right:-20vmax;top:-30vmax;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.12),rgba(201,162,74,0) 60%);animation:a-glow 26s var(--a-soft) infinite alternate;pointer-events:none}
+@keyframes a-glow{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-8vmax,6vmax,0) scale(1.12)}100%{transform:translate3d(6vmax,10vmax,0) scale(.94)}}
+
+/* 8 · Lists that re-render (job results) enter in sequence --------------- */
+#jbList>.jb{animation:a-in .6s var(--a-ease) both}
+#jbList>.jb:nth-child(2){animation-delay:.05s}#jbList>.jb:nth-child(3){animation-delay:.1s}#jbList>.jb:nth-child(4){animation-delay:.15s}
+#jbList>.jb:nth-child(5){animation-delay:.2s}#jbList>.jb:nth-child(6){animation-delay:.25s}#jbList>.jb:nth-child(n+7){animation-delay:.3s}
+@keyframes a-in{from{opacity:0;transform:translate3d(0,16px,0)}}
+
+/* 9 · Page content settles in after the route wipe ----------------------- */
+#app>*:not(.hc):first-child{animation:a-page .7s var(--a-ease) .15s both}
+@keyframes a-page{from{opacity:.001}}
+
+/* Loops pause when off-screen (pseudo-elements too) */
+.is-off::before,.is-off::after{animation-play-state:paused!important}
+
+/* Reduced motion: still and fully visible */
+@media (prefers-reduced-motion:reduce){
+  .mq .mq__track{animation:none!important;transform:none!important}
+  .mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .wsplit .w>span{transform:none!important;animation:none!important}
+  .rv-l,.rv-r{opacity:1!important;transform:none!important}
+  .h-intro__stamp,.hc__ph--l2,.hc__ph--r2,.ct-card,.sv-doc__stamp,.h-office__pin{animation:none!important;translate:none!important}
+  .ct-card{opacity:1}
+  .hc::before,.section.ground-navy::after,.section.ground-navy-2::after{animation:none!important}
+  #jbList>.jb,#app>*:first-child{animation:none!important}
+  .btn--primary::after{display:none}
+}

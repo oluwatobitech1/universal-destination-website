@@ -122,6 +122,12 @@ const faqList=(items)=>`<div class="accordion">${items.map((f,i)=>`<details${i==
 const cta=(h='Your global journey <em>starts here.</em>')=>`<section class="cta-band section"><svg class="bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#C9A24A" stroke-opacity=".2"><ellipse cx="600" cy="300" rx="420" ry="420"/><ellipse cx="600" cy="300" rx="260" ry="420"/><ellipse cx="600" cy="300" rx="90" ry="420"/><path d="M180 300h840M230 140q370-60 740 0M230 460q370 60 740 0"/></g></svg><div class="container reveal"><span class="eyebrow" style="color:var(--gold-500)">Start today</span><h2>${h}</h2><div class="cluster" style="justify-content:center"><a class="btn btn--primary btn--lg" href="#apply">Apply Now ${ARROW}</a><a class="btn btn--outline-light btn--lg" href="#contact">Contact Us</a></div></div></section>`;
 
 /* ---------- PAGES ---------- */
+
+/* Marquee band: infinite horizontal movement. JS (anim.js) fills the track so it never shows a gap. */
+const MQ_STAR='<svg class="mq__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>';
+const mq=(items,{dir='l',v='text',speed=50,label=''}={})=>`<div class="mq mq--${v}" data-dir="${dir}" data-speed="${speed}"${label?` aria-label="${label}"`:''}><div class="mq__track"><div class="mq__grp">${items.map(x=>`<span class="mq__i">${x}</span>`).join('')}</div></div></div>`;
+const mqDest=(dir='l')=>mq(DEST.map(d=>`<a href="#destination-${d.s}" tabindex="-1">${flag(d.s)}<b>${d.n}</b><i>${d.c}</i></a>`),{dir,v:'dest',speed:40,label:'Destinations we work with'});
+const mqText=(words,dir='l')=>mq(words.map((w,i)=>`<em class="${i%2?'is-o':''}">${w}</em>${MQ_STAR}`),{dir,v:'text',speed:70});
 const P={};
 
 P.home=()=>`
@@ -159,6 +165,7 @@ P.home=()=>`
 <div class="hc-trust"><div class="container hc-trust__in">${[['<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>','Listed opportunities','From company materials'],['<path d="M4 5h16v11H8l-4 4z"/>','WhatsApp support','Talk to a real consultant'],['<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>','Office in Abuja','Kuje Ultra Modern Shopping Mall'],['<path d="M6 3h12v18H6zM9 8h6M9 12h6"/>','No account needed','Apply online in six steps']].map(t=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${t[0]}</svg><p><b>${t[1]}</b><small>${t[2]}</small></p></div>`).join('')}</div></div>
 
 <!-- 1 · INTRODUCTION -->
+${mqDest()}
 <section class="section h-intro"><div class="container h-intro__grid">
  <div class="h-intro__copy reveal">
   <span class="eyebrow">Who we are</span>
@@ -246,8 +253,9 @@ P.home=()=>`
 </div></section>
 
 <!-- 8 · CALL TO ACTION -->
+${mqText(['International Recruitment','Visa Consultancy','Freelance Visas','Hospitality Careers','Travel Assistance'],'r')}
 <section class="h-cta">
- <img class="h-cta__bg" src="img/istanbul.jpg" alt="" loading="lazy">
+ <img class="h-cta__bg" src="img/city.jpg" alt="" loading="lazy">
  <div class="container h-cta__in">
   <div class="reveal"><span class="eyebrow">Start today</span><h2>Your global journey <em>starts here.</em></h2><p class="lead">Tell us where you want to go. We'll show you the route, the requirements and the next step.</p>
    <div class="cluster" style="margin-top:32px"><a class="btn btn--primary btn--lg" href="#apply">Apply Now ${ARROW}</a><a class="btn btn--outline-light btn--lg" href="#contact">Contact Us</a></div></div>
@@ -279,6 +287,7 @@ P.about=()=>`
 </section>
 
 <!-- 2 · OVERVIEW -->
+${mqText(DEST.map(d=>d.city||d.n))}
 <section class="section" id="ab-overview"><div class="container ab-ov">
  <div class="ab-ov__text reveal">
   <span class="eyebrow">Company overview</span>
@@ -335,7 +344,7 @@ P.about=()=>`
   <a class="ph ab-gal__a reveal-img" href="#destination-turkiye"><img src="img/istanbul.jpg" alt="Istanbul skyline at dusk" loading="lazy"><figcaption>IST · Türkiye</figcaption></a>
   <a class="ph ab-gal__b reveal-img" href="#destination-finland"><img src="img/helsinki.jpg" alt="Helsinki Cathedral" loading="lazy"><figcaption>HEL · Finland</figcaption></a>
   <a class="ph ab-gal__c reveal-img" href="#destination-qatar"><img src="img/doha.jpg" alt="Doha skyline" loading="lazy"><figcaption>DOH · Qatar</figcaption></a>
-  <a class="ph ab-gal__d reveal-img" href="#careers"><img src="img/resort.jpg" alt="Resort hotel at sunset" loading="lazy"><figcaption>Hotel &amp; resort roles</figcaption></a>
+  <a class="ph ab-gal__d reveal-img" href="#careers"><img src="img/beach.jpg" alt="Palm-lined beach at sunset" loading="lazy"><figcaption>Hotel &amp; resort roles</figcaption></a>
  </div>
  ${sampleNote('Imagery taken from company promotional materials.')}
 </div></section>
@@ -419,11 +428,12 @@ return `
 </div></section>
 
 <!-- GROUP: FIND WORK -->
+${mqDest('r')}
 <div class="sv-group container"><span>Find work</span></div>
 
 <!-- 1 International Recruitment: wide photo band + split text -->
 <section class="section sv-s sv-rec" id="sv-international-recruitment"><div class="container">
- <figure class="ph sv-rec__img reveal-img"><img src="img/istanbul.jpg" alt="Istanbul waterfront at dusk" loading="lazy"><figcaption>Europe · Gulf</figcaption></figure>
+ <figure class="ph sv-rec__img reveal-img"><img src="img/city.jpg" alt="Busy European city street at golden hour" loading="lazy"><figcaption>Europe · Gulf</figcaption></figure>
  <div class="sv-rec__body">
   <div class="reveal">${head('01','international-recruitment','Recruitment')}</div>
   <div class="reveal"><p class="lead">We match qualified candidates with employers abroad, from first screening to offer.</p>
@@ -441,7 +451,7 @@ return `
 
 <!-- 5 Hospitality: full-bleed photo with overlaid panel -->
 <section class="sv-hosp" id="sv-hospitality-recruitment">
- <img class="sv-hosp__bg" src="img/resort.jpg" alt="" loading="lazy">
+ <img class="sv-hosp__bg" src="img/beach.jpg" alt="" loading="lazy">
  <div class="container sv-hosp__in">
   <div class="sv-hosp__panel reveal">${head('05','hospitality-recruitment','Hospitality')}
    <p>Placement support for hotel, restaurant and guest-service roles. Current openings are in hotels and resorts in Türkiye, on 6- or 12-month contracts.</p>
@@ -643,7 +653,7 @@ P.contact=()=>`
    <div class="ct-hero__acts"><a class="btn btn--primary btn--lg ct-wa" href="${waT('Hello Universal Destination Consulting, I would like to make an enquiry.')}" target="_blank" rel="noopener">${WAICO} Chat on WhatsApp</a><a class="btn btn--outline-light btn--lg" href="tel:+2348132999350">Call +234 813 299 9350</a></div>
   </div>
   <div class="ct-card" aria-hidden="true">
-   <div class="ct-card__top"><span class="logo-plate"><img src="logo.png" alt=""></span><span class="ct-card__xy">8.88° N · 7.23° E</span></div>
+   <div class="ct-card__top"><img class="brand-logo brand-logo--card" src="logo-t.png" alt=""><span class="ct-card__xy">8.88° N · 7.23° E</span></div>
    <p class="ct-card__k">Head office</p><p class="ct-card__v">Suite B0143/44<br>Kuje Ultra Modern Shopping Mall<br>Kuje, Abuja</p>
    <div class="ct-card__row"><span>${CI_WA}WhatsApp</span><b>+234 813 299 9350</b></div>
    <div class="ct-card__row"><span>${CI_PH}Phone</span><b>+234 907 889 9537</b></div>
@@ -719,7 +729,7 @@ P.contact=()=>`
     <path d="M300 205 C290 260 270 310 246 372 L232 480" stroke="#F6D27C" stroke-width="6.5"/>
    </g>
    <g transform="rotate(-24 300 168)"><rect x="236" y="160" width="130" height="12" rx="2" fill="#C9CDD3"/><path d="M244 166h114" stroke="#fff" stroke-width="1" stroke-dasharray="6 5"/></g>
-   <g font-family="Hanken Grotesk, system-ui, sans-serif" font-weight="600" fill="#3E4A5C">
+   <g font-family="Manrope, system-ui, sans-serif" font-weight="700" fill="#3E4A5C">
     <text x="498" y="134" font-size="13">Abuja City Centre</text>
     <text x="168" y="138" font-size="12">Nnamdi Azikiwe</text><text x="168" y="153" font-size="12">Int'l Airport</text>
     <text x="168" y="378" font-size="15" fill="#0A1D40">Kuje</text>
@@ -729,8 +739,8 @@ P.contact=()=>`
    <path id="airportRd" d="M340 175 C430 132 520 96 610 70" fill="none"/>
    <path id="kujeRd" d="M286 230 C278 270 266 305 250 350" fill="none"/>
    <g class="ct-pin"><circle cx="246" cy="372" r="34" fill="#F2600F" fill-opacity=".14"/><circle cx="246" cy="372" r="16" fill="#F2600F" fill-opacity=".22"/><path d="M246 372c-12-15-18-25-18-33a18 18 0 0 1 36 0c0 8-6 18-18 33z" fill="#F2600F" stroke="#fff" stroke-width="2"/><circle cx="246" cy="339" r="6" fill="#fff"/></g>
-   <g transform="translate(34 40)"><circle r="18" fill="#fff" stroke="#D9DCE0"/><path d="M0-11l5 13H-5z" fill="#F2600F"/><text y="14" font-size="9" text-anchor="middle" font-family="IBM Plex Mono, monospace" fill="#3E4A5C">N</text></g>
-   <text x="620" y="466" text-anchor="end" font-size="10" font-family="IBM Plex Mono, monospace" fill="#8A93A3">ILLUSTRATIVE · NOT TO SCALE</text>
+   <g transform="translate(34 40)"><circle r="18" fill="#fff" stroke="#D9DCE0"/><path d="M0-11l5 13H-5z" fill="#F2600F"/><text y="14" font-size="9" text-anchor="middle" font-family="Manrope, sans-serif" fill="#3E4A5C">N</text></g>
+   <text x="620" y="466" text-anchor="end" font-size="10" font-family="Manrope, sans-serif" fill="#8A93A3">ILLUSTRATIVE · NOT TO SCALE</text>
   </svg>
   <div class="ct-map__label"><span class="ct-map__pin">${ico.pin}</span><div><b>Kuje Ultra Modern Shopping Mall</b><small>Suite B0143/44 · Kuje, Abuja</small></div></div>
  </div>

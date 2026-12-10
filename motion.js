@@ -9,9 +9,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointerWide=matchMedia('(pointer:fine) and (min-width:1024px)');
 
 /* Groups whose children should enter one after another (max 12 children animated) */
-const GROUPS=['.h-svc__list','.ab-values','.h-why__grid','.ab-steps','.ct-grid','.ab-cta__list','.h-passes','.sv-passes','.svc-grid','.ab-gal__grid','.jd-facts','.h-facts','.ds-stats','.sv-fv','.h-roles','.sv-route','.ap-hero__notes'];
+const GROUPS=['.h-svc__list','.ab-values','.h-why__grid','.ab-steps','.ct-grid','.ab-cta__list','.h-passes','.sv-passes','.svc-grid','.ab-gal__grid','.jd-facts','.h-facts','.ds-stats','.sv-fv','.h-roles','.sv-route','.ap-hero__notes','.hc-sugg__row','.ab-glance','.sv-roles','.sv-docs','.ct-lines','.ct-topics','.sv-index','.sv-promise__cols','.jb-list-static','.facts-list'];
 /* Layers that drift slightly with scroll (desktop pointers only) */
-const PAR=[['.hc__pano',.1],['.hc__ph--l1',.12],['.hc__ph--r1',.12],['.hx__media',.18],['.h-cta__bg',.12],['.sv-hosp__bg',.12],['.ab-hero__main img',.06],['.jd-hero__art',.1]];
+const PAR=[['.hc__pano',.1],['.hc__ph--l1',.12],['.hc__ph--r1',.12],['.hx__media',.18],['.h-cta__bg',.12],['.sv-hosp__bg',.12],['.ab-hero__main img',.06],['.jd-hero__art',.1],['.phero__art',.08],['.ab-hero__art',.08],['.sv-rec__img img',.06]];
 
 let gio,offio,parEls=[],ticking=false;
 

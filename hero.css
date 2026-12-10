@@ -26,7 +26,7 @@
 /* Gold meridian: a single fine line, the brand's cartographic signature */
 .hx__meridian{position:absolute;top:0;bottom:0;left:58%;z-index:0;pointer-events:none}
 .hx__meridian i{position:absolute;top:calc(var(--hdr-total) + 24px);bottom:0;left:0;width:1px;background:linear-gradient(rgba(201,162,74,0),rgba(201,162,74,.55) 18%,rgba(201,162,74,.55) 82%,rgba(201,162,74,0));transform-origin:top;animation:hx-line 1.8s .5s var(--ease) both}
-.hx__lat{position:absolute;top:calc(var(--hdr-total) + 56px);left:12px;font:500 11px var(--font-mono);letter-spacing:.1em;color:var(--gold-500);white-space:nowrap;animation:hx-fade 1s 1.4s both}
+.hx__lat{position:absolute;top:calc(var(--hdr-total) + 56px);left:12px;font:500 13px var(--font-mono);letter-spacing:.1em;color:var(--gold-500);white-space:nowrap;animation:hx-fade 1s 1.4s both}
 @keyframes hx-line{from{transform:scaleY(0)}}
 
 /* Layout */
@@ -35,20 +35,20 @@
 .hx__eb{color:var(--gold-500);animation:hx-fade 1s .5s both}
 
 /* Headline: each line rises from behind a mask */
-.hx__title{font-size:clamp(46px,7.4vw,112px);line-height:.98;font-weight:350;letter-spacing:-.02em;margin:26px 0 28px;text-shadow:0 2px 30px rgba(10,29,64,.35)}
+.hx__title{font-size:clamp(46px,7.4vw,112px);line-height:.98;font-weight:400;letter-spacing:-.02em;margin:26px 0 28px;text-shadow:0 2px 30px rgba(10,29,64,.35)}
 .hx__title .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .hx__title .ln>span{display:block;animation:hx-rise 1.15s var(--ease) both}
 .hx__title .ln:nth-child(1)>span{animation-delay:.65s}
 .hx__title .ln:nth-child(2)>span{animation-delay:.78s}
 .hx__title .ln:nth-child(3)>span{animation-delay:.91s}
-.hx__title em{font-weight:300;color:#fff}
+.hx__title em{font-weight:400;color:#fff}
 .hx__title .ln:nth-child(3) em{background:linear-gradient(transparent 88%,rgba(242,96,15,.85) 88%,rgba(242,96,15,.85) 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:hx-under 1s 1.9s var(--ease) forwards}
 @keyframes hx-rise{from{transform:translateY(108%)}}
 @keyframes hx-under{to{background-size:100% 100%}}
 
 .hx__lead{max-width:520px;font-size:clamp(17px,1.4vw,19.5px);line-height:1.6;color:rgba(255,255,255,.86);animation:hx-fade 1s 1.25s both}
 .hx__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;animation:hx-fade 1s 1.45s both}
-.hx__trust{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:36px 0 0;padding:0;font-size:14px;color:rgba(255,255,255,.72);animation:hx-fade 1s 1.65s both}
+.hx__trust{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:36px 0 0;padding:0;font-size:15px;color:rgba(255,255,255,.72);animation:hx-fade 1s 1.65s both}
 .hx__trust li{display:flex;align-items:center;gap:10px}
 .hx__trust li::before{content:"";width:7px;height:7px;border:1px solid var(--gold-500);transform:rotate(45deg)}
 @keyframes hx-fade{from{opacity:0;transform:translateY(14px)}}
@@ -57,22 +57,22 @@
 .hx__card{display:grid;width:268px;padding:22px 22px 18px;background:rgba(10,29,64,.62);border:1px solid rgba(201,162,74,.4);border-radius:var(--r-sm);color:#fff;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);animation:hx-card 1.2s 1.5s var(--ease) both;transition:border-color .4s,transform .5s var(--ease)}
 .hx__card:hover{border-color:var(--gold-500);transform:translateY(-4px)}
 @keyframes hx-card{from{opacity:0;transform:translateX(30px)}}
-.hx__card-top{display:flex;justify-content:space-between;gap:12px;white-space:nowrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.2);font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hx__card-top{display:flex;justify-content:space-between;gap:12px;white-space:nowrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.2);font:500 13px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .hx__card-top span:last-child{color:var(--gold-500)}
 .hx__code{font:500 58px/1 var(--font-mono);letter-spacing:.06em;transform-origin:50% 60%}
 .hx__code.flip{animation:hx-flip .52s var(--ease-in-out)}
 @keyframes hx-flip{0%{transform:rotateX(0);opacity:1}50%{transform:rotateX(90deg);opacity:.2}51%{transform:rotateX(-90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
 .hx__city{margin-top:10px;font:400 22px/1.2 var(--font-display)}
-.hx__xy{margin-top:4px;font:400 12px var(--font-mono);color:rgba(255,255,255,.6)}
+.hx__xy{margin-top:4px;font:400 13px var(--font-mono);color:rgba(255,255,255,.6)}
 .hx__dots{display:flex;gap:4px;margin:18px 0 16px}
 .hx__dots i{flex:1;height:2px;background:rgba(255,255,255,.18);transition:background .4s}
 .hx__dots i.on{background:var(--orange-500)}
-.hx__card-foot{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600}
+.hx__card-foot{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600}
 .hx__card-foot .ico{width:16px;height:16px;color:var(--orange-500);transition:transform .4s var(--ease)}
 .hx__card:hover .hx__card-foot .ico{transform:translateX(4px)}
 
 /* Scroll cue */
-.hx__scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:rgba(255,255,255,.6);font:500 11px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;animation:hx-fade 1s 2.2s both}
+.hx__scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:rgba(255,255,255,.6);font:500 13px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;animation:hx-fade 1s 2.2s both}
 .hx__scroll i{position:relative;width:1px;height:36px;background:rgba(255,255,255,.2);overflow:hidden}
 .hx__scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold-500);animation:hx-drop 2.2s 2.6s ease-in-out infinite}
 .hx__scroll:hover{color:#fff}
@@ -105,7 +105,7 @@
   .hx__title{margin:18px 0 20px}
   .hx__ctas{flex-direction:column}
   .hx__ctas .btn{width:100%}
-  .hx__trust{gap:8px 18px;font-size:13px;margin-top:26px}
+  .hx__trust{gap:8px 18px;font-size:14px;margin-top:26px}
   .hx__trust li:nth-child(3){display:none}
   .hx__card{padding:14px 16px;column-gap:14px}
   .hx__code{font-size:32px}.hx__city{font-size:18px}

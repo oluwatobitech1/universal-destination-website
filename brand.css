@@ -1,0 +1,110 @@
+/* ==========================================================================
+   BRAND LAYER — Manrope + Playfair Display typography, black header, logo without a plate.
+   Loaded last so it settles any earlier typography rules.
+   ========================================================================== */
+
+/* 1 · Fonts: Manrope (text) + Playfair Display (headings), self-hosted ---- */
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/manrope-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-ext-wght-normal.woff2) format("woff2-variations"),url(fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/playfair-display-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-ext-wght-normal.woff2) format("woff2-variations"),url(fonts/playfair-display-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-italic.woff2) format("woff2-variations"),url(fonts/playfair-display-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-ext-wght-italic.woff2) format("woff2-variations"),url(fonts/playfair-display-latin-ext-wght-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Manrope",system-ui,sans-serif;
+  /* Type scale (desktop max → mobile min) */
+  --fs-hero:clamp(38px,4.9vw,66px);
+  --fs-h1:clamp(36px,4.4vw,60px);
+  --fs-h2:clamp(30px,3.4vw,46px);
+  --fs-h3:clamp(21px,1.8vw,25px);
+  --fs-h4:clamp(19px,1.5vw,22px);
+  --fs-lead:clamp(18px,1.35vw,20px);
+  --fs-body:17px;
+  --fs-small:15px;
+  --fs-caption:14px;
+  --fs-label:13px;
+  --lh-body:1.7;
+  --measure:64ch;
+}
+@media (min-width:1024px){:root{--fs-body:18px}}
+
+/* 2 · Typography system ----------------------------------------------------- */
+body{font-family:var(--font-text);font-weight:400;line-height:var(--lh-body);letter-spacing:0;color:var(--ink)}
+h1,h2,h3,h4,.display{font-family:var(--font-display)!important;letter-spacing:-.01em!important;text-wrap:balance}
+/* Hero headings */
+.hc__title,.hx__title,.display,.phero h1,.ab-hero h1,.sv-hero h1,.ds-hero h1,.jb-hero h1,.jd-hero h1,.ct-hero h1,.ap-hero h1,.lg-hero h1{font-size:var(--fs-hero)!important;font-weight:700!important;line-height:1.08!important}
+h1{font-size:var(--fs-h1);font-weight:700!important;line-height:1.1}
+/* Section headings */
+h2,.h2{font-size:var(--fs-h2)!important;font-weight:700!important;line-height:1.14!important}
+/* Card headings */
+h3,.h3{font-size:var(--fs-h3)!important;font-weight:600!important;line-height:1.25!important}
+h4,.h4{font-size:var(--fs-h4)!important;font-weight:600!important;line-height:1.3!important}
+h5,h6{font-family:var(--font-text);font-weight:700}
+/* Highlighted words: Playfair italic in the brand accent colour */
+h1 em,h2 em,h3 em,h4 em,.display em,.hc__title em{font-style:italic!important;font-weight:inherit!important;color:var(--em-c,var(--royal-600))}
+.hc,.phero,.ab-hero,.sv-hero,.ds-hero,.ct-hero,.jb-hero,.jd-hero,.lg-hero,.ap-hero,.ground-navy,.ground-navy-2,.h-cta,.ab-cta,.ab-mv__half--dark,.surface--dark{--em-c:#F2B544}
+.hc__title em{text-decoration:none}
+.hc__title{text-shadow:none;letter-spacing:-.015em!important}
+/* Spacing between headings and the text that follows */
+h1+p,h2+p,h1+.lead,h2+.lead,h2+.text,.sec-head h2+p{margin-top:18px}
+h3+p,h4+p,h3+.text,h4+.text{margin-top:10px}
+/* Reading text */
+p,li,dd{line-height:var(--lh-body)}
+.lead{font-size:var(--fs-lead)!important;line-height:1.65!important;font-weight:500;max-width:62ch}
+.text,.sec-head>p{max-width:64ch;line-height:1.7}
+.small,.caption{line-height:1.55}
+.caption{font-size:var(--fs-caption);font-weight:500}
+/* Labels and eyebrows */
+.eyebrow{font:700 var(--fs-label)/1.2 var(--font-text)!important;letter-spacing:.12em!important;text-transform:uppercase}
+.label{font-family:var(--font-text);font-size:14px!important;font-weight:600!important;letter-spacing:.02em!important}
+.code,.mono{font-family:var(--font-text);font-weight:700!important;letter-spacing:.08em!important}
+/* Numbers */
+.num,.h-facts dt,.ds-stats dt,.facts div,.sv-num,.h-svc__n,.ap-card__n,.count-up{font-family:var(--font-display)!important;font-weight:700!important;letter-spacing:-.01em}
+.h-facts dd,.ds-stats dd{font-size:14px;font-weight:500;line-height:1.45}
+/* Buttons */
+.btn{font:700 15.5px/1 var(--font-text)!important;letter-spacing:.01em}
+.btn--sm{font-size:14px!important}
+/* Quotes */
+.quote blockquote,.ab-mv__q{font-family:var(--font-display);font-weight:500!important;font-style:italic}
+/* Marquees */
+.mq--text em{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em}
+.mq--text em.is-o{font-style:italic;-webkit-text-stroke-width:1.4px}
+.mq--dest b{font-family:var(--font-text);font-weight:700;font-size:17px}
+.mq--dest i{font-family:var(--font-text);font-weight:700;font-size:12px}
+/* Forms */
+.input,.select,.textarea,input,select,textarea{font-family:var(--font-text);font-size:16px}
+/* Footer */
+.ft{font-size:15.5px;line-height:1.65}
+.ft h2,.ft h3,.ft h4,.ft__h{font-family:var(--font-text)!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase;line-height:1.3!important}
+.ft a{font-weight:500}
+
+/* 3 · Header: solid black, logo on it, links centred ------------------------ */
+.hdr{background:#000}
+.hdr .topbar{background:#000;border-bottom-color:rgba(255,255,255,.08)}
+.hdr .bar,.hdr.is-solid .bar,.hdr.is-top:not(.is-solid) .bar{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.hdr.is-solid .bar{box-shadow:0 1px 0 rgba(255,255,255,.06),0 14px 30px -20px rgba(0,0,0,.8)!important}
+.hdr-brand{margin-right:0}
+@media (min-width:1140px){.mainnav{flex:1;display:flex;justify-content:center}}
+.nl{font:600 15.5px/1 var(--font-text);letter-spacing:.005em;color:rgba(255,255,255,.9)}
+.nl::after{height:2px;background:var(--orange-500);bottom:-2px}
+.nl:hover,.nl[aria-current="page"],.has-dd.is-open>.nl{color:#fff}
+.nl[aria-current="page"]{color:var(--orange-500)!important}
+@media (max-width:1139px){.hdr-brand{margin-right:auto}}
+
+/* 4 · Logo: transparent artwork, no white plate ---------------------------- */
+.brand-logo{display:block;height:52px;width:auto;transition:height .45s var(--ease)}
+.hdr.is-compact .brand-logo{height:44px}
+.brand-logo--lg{height:52px}
+.brand-logo--card{height:30px}
+.mnav .brand-logo{height:38px}
+.hdr-brand:hover .brand-logo{opacity:.92}
+@media (max-width:479px){.brand-logo{height:34px}.hdr.is-compact .brand-logo{height:32px}}
+
+/* Playfair defaults to old-style figures; use lining figures for clean numbers */
+h1,h2,h3,h4,.display,.num,.h-facts dt,.ds-stats dt,.facts div,.sv-num,.h-svc__n,.ap-card__n,.count-up,.mq--text em{font-variant-numeric:lining-nums proportional-nums}
+.count-up{font-variant-numeric:lining-nums tabular-nums}
+body{font-variant-numeric:lining-nums}
+@media (max-width:479px){.hc__pill{letter-spacing:.05em!important;padding:8px 14px}}
