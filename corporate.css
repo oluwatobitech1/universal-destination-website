@@ -1,0 +1,78 @@
+/* ==========================================================================
+   CORPORATE LAYER
+   One photographic hero, flags instead of airport codes, destination and
+   news cards, team section. Loaded after info.css, before mobile.css.
+   ========================================================================== */
+
+/* Hero: a single full-width photograph under a navy overlay */
+.hc__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.hc__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,19,43,.88) 0%,rgba(10,29,64,.78) 45%,rgba(10,29,64,.9) 100%)}
+.hc::before{content:none!important}
+.hc__pill{background:transparent;backdrop-filter:none;border-color:rgba(201,162,74,.55)}
+
+/* Flags in place of airport codes */
+.flag-badge{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--font-text);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-700)}
+.flag-badge .flag{width:30px;height:20px}
+.surface--dark .flag-badge,.jd-card .flag-badge{color:var(--gold-500)}
+.flag-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-xs);background:#fff;font:600 14px var(--font-text);color:var(--ink);text-decoration:none;transition:border-color .3s}
+.flag-chip .flag{width:22px;height:15px}
+.flag-chip:hover{border-color:var(--navy-900)}
+.jb__code{background:#fff;border:1px solid var(--line)}
+.jb__code .flag{width:36px;height:24px}
+.jb__code small{color:var(--slate)!important;font-family:var(--font-text)!important;font-size:12px!important}
+.jd-code{border-color:rgba(201,162,74,.5)}
+.jd-code .flag{width:56%;height:auto;aspect-ratio:3/2}
+.pass__code .flag{width:40px;height:27px;margin-bottom:4px}
+.pass__code{font:inherit}
+.sv-pass__code{background:#fff;border-right:1px solid var(--line)}
+.sv-pass__code .flag{width:40px;height:27px}
+.sv-fv__cap .flag{width:30px;height:20px}
+.sv-photo{aspect-ratio:4/5;max-width:520px;width:100%;justify-self:center;border-radius:var(--r-md);overflow:hidden}
+.sv-photo img{width:100%;height:100%;object-fit:cover}
+
+/* Homepage destinations: photo cards */
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dcard{display:block;overflow:hidden;border-radius:var(--r-sm);background:var(--navy-800);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.08)}
+.dcard__img{display:block;aspect-ratio:4/3;overflow:hidden}
+.dcard__img img{width:100%;height:100%;object-fit:cover}
+.dcard__body{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:16px 18px}
+.dcard__body .flag{grid-row:span 2;width:32px;height:21px}
+.dcard__body b{font:700 18px/1.2 var(--font-text)}
+.dcard__body small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-500)}
+@media (max-width:1023px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:479px){.dgrid{gap:12px}.dcard__body{padding:12px;column-gap:10px}.dcard__body b{font-size:15.5px}.dcard__body .flag{width:26px;height:17px}}
+
+/* Jobs hero without the departures board */
+.jb-hero__grid{grid-template-columns:1fr}
+.jb-hero__grid>div{max-width:760px}
+
+/* Our team */
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.team-card{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);text-align:center}
+.team-card__ph{display:grid;place-items:center;width:120px;height:120px;margin:0 auto 20px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.team-card__ph svg{width:56px;height:56px;fill:none;stroke:var(--slate);stroke-width:1.2;opacity:.6}
+.team-card h3{font-size:21px!important}
+.team-card p{margin-top:6px;color:var(--slate);font-size:15px}
+@media (max-width:767px){.team-grid{grid-template-columns:1fr}}
+
+/* News & updates */
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.news-card{display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm)}
+.news-card__img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--navy-800)}
+.news-card__img img,.news-card__img svg{width:100%;height:100%;object-fit:cover;display:block}
+.news-card__body{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 26px 28px}
+.news-card__tag{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--font-text);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-700)}
+.news-card__tag .flag{width:24px;height:16px}
+.news-card h2{font-size:clamp(22px,2vw,26px)!important;line-height:1.25!important}
+.news-card h2 a{color:inherit;text-decoration:none}
+.news-card h2 a:hover{color:var(--royal-600)}
+.news-card p{color:var(--slate)}
+.news-card .link-arrow{margin-top:auto}
+.news-card--wide{grid-column:1/-1;grid-template-rows:1fr;background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.news-card--wide p{color:rgba(255,255,255,.78)}
+.news-card--wide .news-card__tag{color:var(--gold-500)}
+.news-card--wide h2 a:hover{color:var(--gold-500)}
+@media (max-width:767px){.news-grid{grid-template-columns:1fr}}
+.jg .jb__code{display:none}
+.jg .jb__row{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:767px){.jg .jb__row{grid-template-columns:1fr}}

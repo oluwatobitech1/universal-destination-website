@@ -69,11 +69,6 @@ p,li,dd{line-height:var(--lh-body)}
 .btn--sm{font-size:14px!important}
 /* Quotes */
 .quote blockquote,.ab-mv__q{font-family:var(--font-display);font-weight:500!important;font-style:italic}
-/* Marquees */
-.mq--text em{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em}
-.mq--text em.is-o{font-style:italic;-webkit-text-stroke-width:1.4px}
-.mq--dest b{font-family:var(--font-text);font-weight:700;font-size:17px}
-.mq--dest i{font-family:var(--font-text);font-weight:700;font-size:12px}
 /* Forms */
 .input,.select,.textarea,input,select,textarea{font-family:var(--font-text);font-size:16px}
 /* Footer */

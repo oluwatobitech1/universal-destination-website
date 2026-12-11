@@ -44,7 +44,7 @@ document.addEventListener('udc:data',()=>{
   row('home','Home','#home','01'),row('about','About Us','#about','02'),
   row('services','Services','#services','03',sub('m-services',SERV.map(s=>`<li><a href="#service-${s.s}">${s.n}</a></li>`).join(''),'All services','#services')),
   row('destinations','Destinations','#destinations','04',sub('m-destinations',DEST.map(d=>`<li><a href="#destination-${d.s}">${flag(d.s)}${d.n}</a></li>`).join(''),'All destinations','#destinations')),
-  row('careers','Jobs','#careers','05'),row('contact','Contact','#contact','06')].join('');
+  row('careers','Jobs','#careers','05'),row('news','News','#news','06'),row('contact','Contact','#contact','07')].join('');
  $$('#mlist>li').forEach((li,i)=>li.style.transitionDelay=(0.18+i*0.06)+'s');
  bindDropdowns();
  if(current)markActive(current);
@@ -113,11 +113,7 @@ function markActive(key){current=key;$$('[data-nav]').forEach(a=>{if(a.dataset.n
 document.addEventListener('udc:route',e=>{markActive(e.detail.key);closeAll();setMenu(false);hdr.classList.remove('is-hidden');lastY=scrollY;onScroll()});
 
 /* ---------- Language ---------- */
-const lang=$('#lang');
-lang.addEventListener('click',e=>{e.stopPropagation();let p=$('.lang-pop');if(p){p.remove();return}const r=lang.getBoundingClientRect();
- document.body.insertAdjacentHTML('beforeend',`<div class="lang-pop" role="dialog" aria-label="Language" style="top:${r.bottom+10}px;right:${Math.max(12,innerWidth-r.right)}px"><b>English</b> is the current language.<p class="caption" style="margin-top:8px">More languages will be added once the company selects and approves translations.</p></div>`)});
-document.addEventListener('click',e=>{const p=$('.lang-pop');if(p&&!e.target.closest('.lang-pop'))p.remove()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('.lang-pop');if(p)p.remove();if($('.has-dd.is-open'))closeAll()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.has-dd.is-open'))closeAll()}});
 
 onScroll();
 }
